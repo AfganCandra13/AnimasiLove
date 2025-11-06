@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Love Project</title>
+  <style>
+    body {
+      background: radial-gradient(circle at top left, #ff6bcb, #000);
+      font-family: Poppins, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .login-box {
+      background: rgba(255,255,255,0.1);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(255,255,255,0.2);
+      text-align: center;
+      color: white;
+      backdrop-filter: blur(10px);
+    }
+
+    input {
+      width: 250px;
+      padding: 10px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 10px;
+      outline: none;
+      font-size: 16px;
+      text-align: center;
+    }
+
+    button {
+      width: 270px;
+      padding: 10px;
+      background: #ff6bcb;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ff8dda;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <h2>💖 Welcome 💖</h2>
+    <p>Masukkan nama dan password</p>
+    <input type="text" id="username" placeholder="Nama kamu"><br>
+    <input type="password" id="password" placeholder="Password"><br>
+    <button onclick="login()">Login</button>
+  </div>
+
+  <script>
+    function login() {
+      const user = document.getElementById('username').value;
+      const pass = document.getElementById('password').value;
+
+      if (user.trim() !== "" && pass.trim() !== "") {
+        // simpan nama ke localStorage
+        localStorage.setItem("user", user);
+        window.location.href = "heart.html";
+      } else {
+        alert("Isi nama dan password dulu ya 💕");
+      }
+    }
+  </script>
+</body>
+</html>
